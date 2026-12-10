@@ -1,7 +1,7 @@
 name: listing-drip keep-alive
-# Kicks the listLocal UK listing drip every 5 minutes. The function is rate-limited
+# Kicks the listLocal UK and US listing drips every 5 minutes. The function is rate-limited
 # (one tick per 4 min, 25 rows, no auth needed), so this cannot speed it up or flood it.
-# To stop: disable this workflow, or set agent_settings.is_enabled = false for listing-drip-gb.
+# To stop: disable this workflow, or set agent_settings.is_enabled = false for listing-drip-gb / listing-drip-us.
 on:
   schedule:
     - cron: "*/5 * * * *"
@@ -14,4 +14,8 @@ jobs:
       - name: Kick UK drip
         run: |
           curl -sS -m 150 -X POST -H "Content-Type: application/json" -d '{}' \
+            https://mxyddwpcxzznfadgexro.supabase.co/functions/v1/listing-drip || true
+      - name: Kick US drip
+        run: |
+          curl -sS -m 150 -X POST -H "Content-Type: application/json" -d '{"country":"us"}' \
             https://mxyddwpcxzznfadgexro.supabase.co/functions/v1/listing-drip || true
