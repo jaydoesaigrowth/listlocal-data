@@ -1,5 +1,5 @@
 name: listing-drip keep-alive
-# Kicks the listLocal listing drips (UK, US, Canada, Australia, NZ, Europe, UAE) every 5 minutes. The function is rate-limited
+# Kicks the listLocal listing drips (UK and US; Canada, AU, NZ, Europe and UAE paused until the drip is made lighter) every 5 minutes. The function is rate-limited
 # (one tick per 4 min, 25 rows, no auth needed), so this cannot speed it up or flood it.
 # To stop: disable this workflow, or set agent_settings.is_enabled = false for listing-drip-<code> (gb, us, ca, au, nz, eu, ae).
 # A code with no batch files yet just returns "no file" and does nothing.
@@ -19,24 +19,4 @@ jobs:
       - name: Kick US drip
         run: |
           curl -sS -m 150 -X POST -H "Content-Type: application/json" -d '{"country":"us"}' \
-            https://mxyddwpcxzznfadgexro.supabase.co/functions/v1/listing-drip || true
-      - name: Kick Canada drip
-        run: |
-          curl -sS -m 150 -X POST -H "Content-Type: application/json" -d '{"country":"ca"}' \
-            https://mxyddwpcxzznfadgexro.supabase.co/functions/v1/listing-drip || true
-      - name: Kick Australia drip
-        run: |
-          curl -sS -m 150 -X POST -H "Content-Type: application/json" -d '{"country":"au"}' \
-            https://mxyddwpcxzznfadgexro.supabase.co/functions/v1/listing-drip || true
-      - name: Kick New Zealand drip
-        run: |
-          curl -sS -m 150 -X POST -H "Content-Type: application/json" -d '{"country":"nz"}' \
-            https://mxyddwpcxzznfadgexro.supabase.co/functions/v1/listing-drip || true
-      - name: Kick Europe drip
-        run: |
-          curl -sS -m 150 -X POST -H "Content-Type: application/json" -d '{"country":"eu"}' \
-            https://mxyddwpcxzznfadgexro.supabase.co/functions/v1/listing-drip || true
-      - name: Kick UAE drip
-        run: |
-          curl -sS -m 150 -X POST -H "Content-Type: application/json" -d '{"country":"ae"}' \
             https://mxyddwpcxzznfadgexro.supabase.co/functions/v1/listing-drip || true
